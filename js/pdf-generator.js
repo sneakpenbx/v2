@@ -7,6 +7,7 @@ const SneakPDF = (() => {
     // Thermal paper dimensions in mm
     const PAPER_W = 40;
     const PAPER_H = 300;
+    const MM_TO_PX = 96 / 25.4; // ~3.78 px per mm
 
     async function exportToPDF(sheet) {
         if (!sheet) return;
@@ -16,11 +17,16 @@ const SneakPDF = (() => {
         try {
             const fontSize = sheet.settings.fontSize || 6;
             const columns = sheet.settings.columns || 1;
+            const widthPx = Math.round(PAPER_W * MM_TO_PX); // ~151px
 
-            // Build off-screen export container
+            // Build export container — on-screen but behind everything
+            // html2canvas cannot capture elements positioned off-screen
             const container = document.createElement('div');
             container.className = 'pdf-export-container';
-            container.style.width = PAPER_W + 'mm';
+            container.style.cssText =
+                'position:fixed;left:0;top:0;z-index:-9999;' +
+                'width:' + widthPx + 'px;overflow:hidden;' +
+                'background:#fff;color:#000;pointer-events:none;';
 
             const content = document.createElement('div');
             content.className = 'pdf-export-content';
@@ -50,7 +56,7 @@ const SneakPDF = (() => {
             }
 
             // Wait for fonts + KaTeX rendering
-            await new Promise(r => setTimeout(r, 500));
+            await new Promise(r => setTimeout(r, 600));
 
             const options = {
                 margin: [1.5, 1, 1.5, 1], // top, right, bottom, left in mm
@@ -61,7 +67,9 @@ const SneakPDF = (() => {
                     useCORS: true,
                     logging: false,
                     letterRendering: true,
-                    allowTaint: true
+                    allowTaint: true,
+                    width: widthPx,
+                    windowWidth: widthPx
                 },
                 jsPDF: {
                     unit: 'mm',

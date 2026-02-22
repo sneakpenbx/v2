@@ -189,7 +189,8 @@ const state = {
     dirty: false,
     autoSave: null,
     lang: 'fr',
-    search: ''
+    search: '',
+    zoom: 100
 };
 
 // ---- Init ----
@@ -204,6 +205,7 @@ function initApp() {
 
     wireHome();
     wireEditor();
+    wireZoom();
     wireSettings();
     wirePWA();
     renderSheets();
@@ -429,6 +431,7 @@ function openSheet(id) {
     document.querySelectorAll('.seg-btn[data-cols]').forEach(b => b.classList.toggle('active', parseInt(b.dataset.cols) === s.settings.columns));
 
     updateSaveIndicator(true);
+    setZoom(100);
     nav('editor');
     setTimeout(() => updatePreview(), 80);
 }
@@ -463,6 +466,19 @@ function updatePreview() {
     pc.style.fontSize = (state.sheet.settings.fontSize || 6) + 'px';
     pc.style.columnCount = state.sheet.settings.columns || 1;
     SneakMath.renderMathInElement(pc);
+}
+
+// ---- ZOOM (desktop preview) ----
+function wireZoom() {
+    document.getElementById('btn-zoom-in').addEventListener('click', () => setZoom(state.zoom + 25));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => setZoom(state.zoom - 25));
+    document.getElementById('btn-zoom-reset').addEventListener('click', () => setZoom(100));
+}
+
+function setZoom(level) {
+    state.zoom = Math.max(50, Math.min(300, level));
+    document.getElementById('zoom-level').textContent = state.zoom + '%';
+    document.getElementById('preview-paper').style.zoom = state.zoom / 100;
 }
 
 // ---- SETTINGS ----

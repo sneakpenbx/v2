@@ -439,8 +439,29 @@ input,button,select,textarea{font-family:var(--body)}
 }
 .editor-pane.active{display:block}
 
-.preview-pane{display:none;flex:1;overflow-y:auto;background:var(--bg2);padding:16px}
-.preview-pane.active{display:flex;justify-content:center;align-items:flex-start}
+.preview-pane{display:none;flex:1;overflow-y:auto;background:var(--bg2);padding:16px;position:relative;flex-direction:column}
+.preview-pane.active{display:flex}
+
+/* Zoom controls – desktop only */
+.preview-zoom-bar{
+  display:none;align-items:center;gap:6px;
+  padding:6px 10px;background:var(--bg);
+  border:1px solid var(--border);border-radius:var(--r-pill);
+  box-shadow:var(--sh-sm);position:absolute;top:12px;right:16px;z-index:10;
+}
+.zoom-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text3);border-radius:var(--r-xs);
+  cursor:pointer;transition:all .12s var(--ease);
+}
+.zoom-btn:hover{background:var(--bg3);color:var(--text)}
+.zoom-btn:active{transform:scale(.9)}
+.zoom-btn svg{width:14px;height:14px}
+.zoom-level{
+  font-size:.76rem;font-weight:600;color:var(--text2);
+  min-width:38px;text-align:center;font-variant-numeric:tabular-nums;
+}
 
 /* Editor contenteditable */
 .editor-content{
@@ -678,7 +699,7 @@ input,button,select,textarea{font-family:var(--body)}
    PDF EXPORT (hidden)
    ========================================= */
 
-.pdf-export-container{position:absolute;left:-9999px;top:0;background:#fff;color:#000}
+.pdf-export-container{background:#fff;color:#000}
 .pdf-export-content{
   font-family:'Inter',Arial,sans-serif;line-height:1.1;color:#000;background:#fff;padding:1.5mm;
 }
@@ -717,7 +738,9 @@ input,button,select,textarea{font-family:var(--body)}
   .editor-tabs{display:none}
   .editor-workspace{display:flex}
   .editor-pane{display:block!important;flex:1;border-right:1px solid var(--border)}
-  .preview-pane{display:flex!important;flex:1;justify-content:center;align-items:flex-start}
+  .preview-pane{display:flex!important;flex:1;position:relative;flex-direction:column}
+  .preview-pane .preview-scroll{flex:1;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:16px}
+  .preview-zoom-bar{display:flex}
   .toolbar{flex-wrap:wrap}
   .templates-grid{grid-template-columns:repeat(3,1fr)}
 }
