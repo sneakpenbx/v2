@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="SneakPen - Crée et imprime des notes compactes sur papier thermique">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SneakPen">
+
+    <title>SneakPen</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+    <!-- html2pdf.js -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+
+    <!-- App CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Toast -->
+    <div id="toast-container"></div>
+
+    <!-- ===== HOME ===== -->
+    <section id="view-home" class="view active">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="brand">
+                    <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="#2563EB"/>
+                        <path d="M8 22V10h4.2c1.7 0 3 .5 4 1.3 1 .9 1.5 2.1 1.5 3.7 0 1.3-.4 2.4-1.1 3.2-.7.8-1.6 1.3-2.8 1.5L18 22h-2.8l-3.5-3.5H10V22H8zm2-5.5h1.7c.9 0 1.6-.3 2.1-.7.5-.5.7-1.1.7-2s-.2-1.5-.7-2c-.5-.5-1.2-.7-2.1-.7H10v5.4z" fill="white"/>
+                        <circle cx="23" cy="9" r="3.5" fill="#3B82F6"/>
+                    </svg>
+                    <span class="brand-name">SNEAKPEN</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="btn-lang" class="btn-pill btn-ghost" title="Changer de langue">
+                    <span id="lang-label">FR</span>
+                </button>
+                <button id="btn-settings" class="btn-icon" title="Paramètres" aria-label="Paramètres">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="home-body">
+            <!-- Hero section -->
+            <div class="home-hero">
+                <h2 data-i18n="home.title">Tes notes, prêtes à imprimer</h2>
+                <p data-i18n="home.subtitle">Crée des fiches compactes et exporte-les en PDF pour ton SneakPen.</p>
+            </div>
+
+            <!-- Search -->
+            <div class="search-bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" id="search-input" data-i18n-placeholder="home.search" placeholder="Rechercher...">
+            </div>
+
+            <!-- Tabs: Notes / Templates -->
+            <div class="home-tabs">
+                <button class="home-tab active" data-hometab="notes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span data-i18n="home.notes">Mes notes</span>
+                </button>
+                <button class="home-tab" data-hometab="templates">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    <span data-i18n="home.templates">Templates</span>
+                </button>
+            </div>
+
+            <!-- Notes list -->
+            <div id="panel-notes" class="home-panel active">
+                <div id="sheets-grid" class="sheets-grid"></div>
+                <div id="empty-state" class="empty-state" style="display:none;">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="4" width="32" height="40" rx="4" stroke="#E2E8F0" stroke-width="2.5"/><line x1="14" y1="14" x2="26" y2="14" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="20" x2="34" y2="20" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="26" x2="30" y2="26" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="32" x2="24" y2="32" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3 data-i18n="home.empty_title">Aucune note</h3>
+                    <p data-i18n="home.empty_desc">Crée ta première fiche pour commencer.</p>
+                </div>
+            </div>
+
+            <!-- Templates list -->
+            <div id="panel-templates" class="home-panel">
+                <div id="templates-grid" class="templates-grid">
+                    <button class="template-card" data-template="math">
+                        <div class="template-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </div>
+                        <span class="template-name" data-i18n="tpl.math">Maths</span>
+                        <span class="template-desc" data-i18n="tpl.math_desc">Formules, théorèmes, identités</span>
+                    </button>
+                    <button class="template-card" data-template="physics">
+                        <div class="template-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                        </div>
+                        <span class="template-name" data-i18n="tpl.physics">Physique</span>
+                        <span class="template-desc" data-i18n="tpl.physics_desc">Lois, constantes, unités</span>
+                    </button>
+                    <button class="template-card" data-template="history">
+                        <div class="template-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <span class="template-name" data-i18n="tpl.history">Histoire</span>
+                        <span class="template-desc" data-i18n="tpl.history_desc">Dates, événements, chronologie</span>
+                    </button>
+                    <button class="template-card" data-template="vocab">
+                        <div class="template-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </div>
+                        <span class="template-name" data-i18n="tpl.vocab">Vocabulaire</span>
+                        <span class="template-desc" data-i18n="tpl.vocab_desc">Mots, définitions, langues</span>
+                    </button>
+                    <button class="template-card" data-template="chemistry">
+                        <div class="template-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M9 3h6v5.4l4.2 7.3a2 2 0 0 1-1.7 3.3H6.5a2 2 0 0 1-1.7-3.3L9 8.4V3z"/><line x1="9" y1="3" x2="15" y2="3"/></svg>
+                        </div>
+                        <span class="template-name" data-i18n="tpl.chemistry">Chimie</span>
+                        <span class="template-desc" data-i18n="tpl.chemistry_desc">Réactions, éléments, équations</span>
+                    </button>
+                    <button class="template-card" data-template="blank">
+                        <div class="template-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </div>
+                        <span class="template-name" data-i18n="tpl.blank">Vide</span>
+                        <span class="template-desc" data-i18n="tpl.blank_desc">Commence de zéro</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- FAB: New note -->
+            <button id="btn-new-sheet" class="fab" title="Nouvelle note" aria-label="Nouvelle note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== EDITOR ===== -->
+    <section id="view-editor" class="view">
+        <header class="app-header editor-header">
+            <div class="header-left">
+                <button id="btn-back" class="btn-icon" aria-label="Retour">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <input type="text" id="sheet-title" class="title-input" placeholder="Sans titre" maxlength="60">
+            </div>
+            <div class="header-right">
+                <span id="save-indicator" class="save-dot-wrap saved" title="Sauvegardé">
+                    <span class="save-dot"></span>
+                </span>
+                <button id="btn-export-pdf" class="btn-pill btn-primary-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg>
+                    PDF
+                </button>
+                <button id="btn-sheet-menu" class="btn-icon" aria-label="Plus d'options">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dropdown -->
+        <div id="sheet-menu-dropdown" class="dropdown" style="display:none;">
+            <button class="dropdown-item" data-action="duplicate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-i18n="editor.duplicate">Dupliquer</span>
+            </button>
+            <button class="dropdown-item" data-action="export-json">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="editor.export_json">Exporter JSON</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item dropdown-danger" data-action="delete">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                <span data-i18n="editor.delete">Supprimer</span>
+            </button>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-group">
+                <button class="toolbar-btn" data-command="bold" title="Gras"><b>B</b></button>
+                <button class="toolbar-btn" data-command="italic" title="Italique"><i>I</i></button>
+                <button class="toolbar-btn" data-command="underline" title="Souligné"><u>U</u></button>
+                <button class="toolbar-btn" data-command="strikeThrough" title="Barré"><s>S</s></button>
+            </div>
+            <span class="toolbar-sep"></span>
+            <div class="toolbar-group">
+                <select id="heading-select" class="toolbar-select" title="Format">
+                    <option value="p">Normal</option>
+                    <option value="h1">Titre 1</option>
+                    <option value="h2">Titre 2</option>
+                    <option value="h3">Titre 3</option>
+                </select>
+                <button class="toolbar-btn" data-command="insertUnorderedList" title="Liste">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="5" cy="6" r="1" fill="currentColor"/><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="5" cy="18" r="1" fill="currentColor"/></svg>
+                </button>
+            </div>
+            <span class="toolbar-sep"></span>
+            <div class="toolbar-group">
+                <button id="btn-insert-math" class="toolbar-btn toolbar-btn-accent" title="Formule maths">
+                    <span style="font-family:'Times New Roman',serif;font-style:italic;font-size:15px;">∑</span>
+                </button>
+            </div>
+            <span class="toolbar-sep"></span>
+            <div class="toolbar-group toolbar-controls">
+                <div class="toolbar-control">
+                    <label for="font-size-slider">Taille</label>
+                    <input type="range" id="font-size-slider" min="4" max="14" value="6" step="0.5">
+                    <span id="font-size-value">6px</span>
+                </div>
+                <div class="toolbar-control">
+                    <label>Col.</label>
+                    <div class="seg-control">
+                        <button class="seg-btn active" data-cols="1">1</button>
+                        <button class="seg-btn" data-cols="2">2</button>
+                        <button class="seg-btn" data-cols="3">3</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Line counter -->
+        <div class="line-counter-bar">
+            <span class="line-counter-label" data-i18n="editor.lines">Lignes</span>
+            <div class="line-counter-track">
+                <div id="line-counter-fill" class="line-counter-fill" style="width:0%"></div>
+            </div>
+            <span id="line-counter-text" class="line-counter-text">0 / 125</span>
+        </div>
+
+        <!-- Tabs: Edit / Preview -->
+        <div class="editor-tabs">
+            <button class="editor-tab active" data-tab="edit" data-i18n="editor.edit">Éditer</button>
+            <button class="editor-tab" data-tab="preview" data-i18n="editor.preview">Aperçu</button>
+        </div>
+
+        <!-- Workspace -->
+        <div class="editor-workspace">
+            <div class="editor-pane active" id="editor-pane">
+                <div id="editor" class="editor-content" contenteditable="true" spellcheck="false" data-placeholder="Commence à écrire... Utilise $formule$ pour les maths."></div>
+            </div>
+            <div class="preview-pane" id="preview-pane">
+                <div class="preview-scroll">
+                    <div class="preview-paper" id="preview-paper">
+                        <div id="preview-content" class="preview-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SETTINGS ===== -->
+    <section id="view-settings" class="view">
+        <header class="app-header">
+            <div class="header-left">
+                <button id="btn-back-settings" class="btn-icon" aria-label="Retour">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <h2 class="header-title" data-i18n="settings.title">Paramètres</h2>
+            </div>
+        </header>
+
+        <div class="settings-body">
+            <div class="settings-group">
+                <h3 class="settings-group-title" data-i18n="settings.appearance">Apparence</h3>
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label" data-i18n="settings.dark_mode">Mode sombre</span>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" id="toggle-theme">
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label" data-i18n="settings.language">Langue</span>
+                        </div>
+                        <select id="setting-lang" class="setting-select">
+                            <option value="fr">Français</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3 class="settings-group-title" data-i18n="settings.defaults">Valeurs par défaut</h3>
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label" data-i18n="settings.font_size">Taille de police</span>
+                        </div>
+                        <select id="default-font-size" class="setting-select">
+                            <option value="4">4px</option>
+                            <option value="5">5px</option>
+                            <option value="6" selected>6px</option>
+                            <option value="7">7px</option>
+                            <option value="8">8px</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label" data-i18n="settings.columns">Colonnes</span>
+                        </div>
+                        <select id="default-columns" class="setting-select">
+                            <option value="1" selected>1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3 class="settings-group-title" data-i18n="settings.data">Données</h3>
+                <div class="settings-card">
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <span class="setting-label" data-i18n="settings.storage">Stockage</span>
+                            <span class="setting-desc" id="storage-usage">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-actions">
+                    <button id="btn-export-all" class="btn-outline">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span data-i18n="settings.export_all">Exporter tout</span>
+                    </button>
+                    <button id="btn-import" class="btn-outline">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <span data-i18n="settings.import">Importer</span>
+                    </button>
+                    <input type="file" id="import-file-input" accept=".json" style="display:none;">
+                    <button id="btn-clear-all" class="btn-outline btn-outline-danger">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        <span data-i18n="settings.clear_all">Tout effacer</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <button id="btn-install-pwa" class="btn-outline btn-install" style="display:none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span data-i18n="settings.install">Installer l'app</span>
+                </button>
+                <div class="settings-footer">
+                    <p>SneakPen v1.0</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MATH MODAL ===== -->
+    <div id="math-modal" class="modal" style="display:none;">
+        <div class="modal-backdrop"></div>
+        <div class="modal-sheet">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <h3 data-i18n="math.title">Insérer une formule</h3>
+                <button class="btn-icon modal-close" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="field">
+                    <label for="math-input" data-i18n="math.input_label">Code LaTeX</label>
+                    <textarea id="math-input" rows="2" placeholder="\frac{-b \pm \sqrt{b^2-4ac}}{2a}" spellcheck="false"></textarea>
+                </div>
+                <div class="field">
+                    <label data-i18n="math.preview_label">Aperçu</label>
+                    <div id="math-preview" class="math-preview"></div>
+                </div>
+                <div class="field">
+                    <label data-i18n="math.snippets_label">Raccourcis</label>
+                    <div class="snippet-tabs">
+                        <button class="snippet-tab active" data-cat="basic">Base</button>
+                        <button class="snippet-tab" data-cat="calc">Analyse</button>
+                        <button class="snippet-tab" data-cat="greek">Grec</button>
+                        <button class="snippet-tab" data-cat="sets">Ensembles</button>
+                        <button class="snippet-tab" data-cat="trig">Trigo</button>
+                    </div>
+                    <div class="snippet-panels">
+                        <div class="snippet-panel active" data-panel="basic">
+                            <button class="chip" data-latex="\\frac{a}{b}">a/b</button>
+                            <button class="chip" data-latex="\\sqrt{x}">√x</button>
+                            <button class="chip" data-latex="\\sqrt[n]{x}">√[n]</button>
+                            <button class="chip" data-latex="x^{n}">x^n</button>
+                            <button class="chip" data-latex="x_{i}">x_i</button>
+                            <button class="chip" data-latex="\\pm">±</button>
+                            <button class="chip" data-latex="\\times">×</button>
+                            <button class="chip" data-latex="\\div">÷</button>
+                            <button class="chip" data-latex="\\neq">≠</button>
+                            <button class="chip" data-latex="\\leq">≤</button>
+                            <button class="chip" data-latex="\\geq">≥</button>
+                            <button class="chip" data-latex="\\approx">≈</button>
+                            <button class="chip" data-latex="\\infty">∞</button>
+                        </div>
+                        <div class="snippet-panel" data-panel="calc">
+                            <button class="chip" data-latex="\\int_{a}^{b} f(x)\\,dx">∫</button>
+                            <button class="chip" data-latex="\\sum_{i=1}^{n} x_i">∑</button>
+                            <button class="chip" data-latex="\\prod_{i=1}^{n} x_i">∏</button>
+                            <button class="chip" data-latex="\\lim_{x \\to \\infty} f(x)">lim</button>
+                            <button class="chip" data-latex="\\frac{d}{dx} f(x)">d/dx</button>
+                            <button class="chip" data-latex="\\frac{\\partial f}{\\partial x}">∂</button>
+                            <button class="chip" data-latex="\\vec{v}">v→</button>
+                            <button class="chip" data-latex="\\|\\vec{v}\\|">||v||</button>
+                        </div>
+                        <div class="snippet-panel" data-panel="greek">
+                            <button class="chip" data-latex="\\alpha">α</button>
+                            <button class="chip" data-latex="\\beta">β</button>
+                            <button class="chip" data-latex="\\gamma">γ</button>
+                            <button class="chip" data-latex="\\delta">δ</button>
+                            <button class="chip" data-latex="\\epsilon">ε</button>
+                            <button class="chip" data-latex="\\theta">θ</button>
+                            <button class="chip" data-latex="\\lambda">λ</button>
+                            <button class="chip" data-latex="\\mu">μ</button>
+                            <button class="chip" data-latex="\\pi">π</button>
+                            <button class="chip" data-latex="\\sigma">σ</button>
+                            <button class="chip" data-latex="\\omega">ω</button>
+                            <button class="chip" data-latex="\\Delta">Δ</button>
+                            <button class="chip" data-latex="\\Sigma">Σ</button>
+                            <button class="chip" data-latex="\\Omega">Ω</button>
+                        </div>
+                        <div class="snippet-panel" data-panel="sets">
+                            <button class="chip" data-latex="\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}">Mat</button>
+                            <button class="chip" data-latex="\\in">∈</button>
+                            <button class="chip" data-latex="\\notin">∉</button>
+                            <button class="chip" data-latex="\\subset">⊂</button>
+                            <button class="chip" data-latex="\\cup">∪</button>
+                            <button class="chip" data-latex="\\cap">∩</button>
+                            <button class="chip" data-latex="\\mathbb{R}">ℝ</button>
+                            <button class="chip" data-latex="\\mathbb{N}">ℕ</button>
+                            <button class="chip" data-latex="\\mathbb{Z}">ℤ</button>
+                            <button class="chip" data-latex="\\forall">∀</button>
+                            <button class="chip" data-latex="\\exists">∃</button>
+                        </div>
+                        <div class="snippet-panel" data-panel="trig">
+                            <button class="chip" data-latex="\\sin(x)">sin</button>
+                            <button class="chip" data-latex="\\cos(x)">cos</button>
+                            <button class="chip" data-latex="\\tan(x)">tan</button>
+                            <button class="chip" data-latex="\\arcsin(x)">asin</button>
+                            <button class="chip" data-latex="\\arccos(x)">acos</button>
+                            <button class="chip" data-latex="\\arctan(x)">atan</button>
+                            <button class="chip" data-latex="e^{x}">eˣ</button>
+                            <button class="chip" data-latex="\\ln(x)">ln</button>
+                            <button class="chip" data-latex="\\log_{b}(x)">log</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-insert-inline" class="btn-outline" data-i18n="math.insert_inline">En ligne</button>
+                <button id="btn-insert-block" class="btn-filled" data-i18n="math.insert_block">En bloc</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONFIRM ===== -->
+    <div id="confirm-modal" class="modal" style="display:none;">
+        <div class="modal-backdrop"></div>
+        <div class="modal-sheet modal-sheet-sm">
+            <div class="modal-handle"></div>
+            <div class="confirm-body">
+                <h3 id="confirm-title">Confirmer</h3>
+                <p id="confirm-message">Es-tu sûr ?</p>
+                <div class="confirm-actions">
+                    <button id="btn-confirm-cancel" class="btn-outline" data-i18n="common.cancel">Annuler</button>
+                    <button id="btn-confirm-ok" class="btn-filled btn-danger-filled" data-i18n="common.confirm">Confirmer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LOADING ===== -->
+    <div id="loading-overlay" class="loading-overlay" style="display:none;">
+        <div class="loading-spinner"></div>
+        <p data-i18n="common.generating">Génération du PDF...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/math-handler.js"></script>
+    <script src="js/pdf-generator.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
